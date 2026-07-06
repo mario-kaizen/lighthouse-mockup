@@ -1,0 +1,13 @@
+{
+  "name": "lighthouse-mockup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive per-section mockup of Brando's Lighthouse dashboard with live comment threads.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

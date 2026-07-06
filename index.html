@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Brando's Dashboard — Lighthouse Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --forest:#0A201B; --ivory:#F8F4EE; --champagne:#D5BF97; --champagne-deep:#9A7A36;
+    --surface:#FDFBF7; --surface-2:#EFE8DA; --border:#E4DCCB; --body:#39473F;
+    --muted:#6E7A71; --success:#5A9E6F; --warning:#C4964A; --error:#C45B4A; --spark:#4A7C59;
+    --sidebar-w:260px;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; }
+  body {
+    background:var(--ivory); color:var(--body);
+    font-family:'Poppins', system-ui, sans-serif; font-size:14px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono { font-family:'IBM Plex Mono', ui-monospace, monospace; }
+  h1,h2,h3 { font-family:'Montserrat', system-ui, sans-serif; font-weight:900; color:var(--forest); margin:0; }
+  .kicker { font-family:'IBM Plex Mono', ui-monospace, monospace; font-size:10px; color:var(--muted);
+    text-transform:uppercase; letter-spacing:0.16em; margin:0; }
+  .underline-bar { width:44px; height:2px; background:var(--champagne); margin-top:8px; }
+  a { color:var(--champagne-deep); text-decoration:none; }
+
+  /* Shell */
+  aside {
+    position:fixed; top:0; left:0; height:100%; width:var(--sidebar-w); background:var(--forest);
+    padding:26px 16px; display:flex; flex-direction:column; gap:6px; z-index:20;
+  }
+  aside .brand { font-family:'Montserrat',sans-serif; font-weight:800; font-size:18px; color:var(--ivory); letter-spacing:0.02em; }
+  aside .brand-bar { width:40px; height:2px; background:var(--champagne); margin:12px 0 4px; }
+  aside .brand-kick { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.12em; }
+  aside nav { margin-top:22px; display:flex; flex-direction:column; gap:2px; }
+  aside .nav-item {
+    display:flex; align-items:center; gap:12px; padding:8px 10px; border-left:2px solid transparent;
+    color:var(--muted); font-size:13px; border-radius:2px; transition:all .18s;
+  }
+  aside .nav-item:hover { color:var(--ivory); background:rgba(253,251,247,0.04); }
+  aside .nav-item.active { color:var(--ivory); background:rgba(253,251,247,0.08); border-left-color:var(--champagne); }
+  aside .nav-item.active .ico { color:var(--champagne-deep); }
+  aside .ico { width:18px; height:18px; display:inline-flex; color:var(--muted); }
+  aside .nav-group { font-family:'IBM Plex Mono',monospace; font-size:10px; color:rgba(110,122,113,0.7);
+    text-transform:uppercase; letter-spacing:0.14em; margin:20px 0 6px 10px; }
+
+  main { margin-left:var(--sidebar-w); min-height:100vh; }
+  header.top { background:var(--surface); border-bottom:1px solid var(--border); }
+  .wrap { max-width:1280px; margin:0 auto; padding:0 32px; }
+  header.top .wrap { padding-top:26px; padding-bottom:26px; display:flex; align-items:flex-end; justify-content:space-between; gap:24px; }
+  header.top h1 { font-size:28px; margin-top:6px; }
+  header.top .sub { font-size:13px; color:var(--muted); margin-top:6px; }
+  .status-pill { display:inline-flex; align-items:center; gap:7px; font-size:11px; color:var(--success); }
+  .status-dot { width:7px; height:7px; border-radius:50%; background:var(--success); display:inline-block; }
+  .today { font-size:12px; color:var(--forest); font-weight:500; text-align:right; }
+
+  main .content { max-width:1280px; margin:0 auto; padding:32px; display:flex; flex-direction:column; gap:24px; }
+
+  .card {
+    position:relative; background:var(--surface); border:1px solid var(--border); border-radius:2px;
+    padding:32px; box-shadow:0 2px 16px rgba(10,32,27,0.06);
+  }
+  .card-head { display:flex; align-items:baseline; justify-content:space-between; gap:16px; }
+  .card-head h2 { font-size:20px; }
+
+  /* Stat tiles */
+  .stats { display:grid; grid-template-columns:repeat(5,1fr); gap:24px; margin-top:20px; }
+  .stat .num { font-family:'Montserrat',sans-serif; font-weight:400; font-size:34px; line-height:1; color:var(--forest); font-variant-numeric:tabular-nums; }
+  .stat .lbl { font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-top:8px; }
+  .stat .trend { margin-top:8px; font-size:12px; display:flex; align-items:center; gap:6px; }
+  .up { color:var(--success); font-weight:500; }
+  .down { color:var(--error); font-weight:500; }
+  .flat { color:var(--muted); font-weight:500; }
+  .stat svg { margin-top:12px; max-width:100%; }
+
+  /* Roster table */
+  .tbl-wrap { margin-top:18px; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; }
+  th { font-family:'Poppins',sans-serif; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.12em;
+    font-weight:500; text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  th.r, td.r { text-align:right; }
+  td { padding:12px; border-bottom:1px solid rgba(228,220,203,0.6); font-size:13px; white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  tbody tr:hover { background:rgba(228,220,203,0.3); }
+  td.name { font-weight:500; color:var(--forest); }
+  td.dim { color:var(--muted); }
+  .badge { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:0.04em;
+    padding:2px 8px; border-radius:2px; border:1px solid; }
+  .badge .d { width:7px; height:7px; border-radius:50%; display:inline-block; }
+  .badge.g { background:rgba(90,158,111,0.1); color:var(--success); border-color:rgba(90,158,111,0.25); }
+  .badge.g .d { background:var(--success); }
+  .badge.o { background:rgba(196,150,74,0.12); color:var(--warning); border-color:rgba(196,150,74,0.3); }
+  .badge.o .d { background:var(--warning); }
+  .badge.rd { background:rgba(196,91,74,0.1); color:var(--error); border-color:rgba(196,91,74,0.25); }
+  .badge.rd .d { background:var(--error); }
+  .badge.na { background:rgba(110,122,113,0.1); color:var(--muted); border-color:rgba(110,122,113,0.25); }
+  .badge.na .d { background:var(--muted); }
+  .stage { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); letter-spacing:0.04em; }
+  .num-cell { font-variant-numeric:tabular-nums; }
+  .cpl-g { color:var(--success); font-weight:600; } .cpl-o { color:var(--warning); font-weight:600; } .cpl-r { color:var(--error); font-weight:600; }
+  .silent-hi { color:var(--error); font-weight:600; } .silent-mid { color:var(--warning); font-weight:600; }
+
+  /* Roster tabs */
+  .tabs { display:flex; gap:8px; margin-top:18px; flex-wrap:wrap; }
+  .tab { display:inline-flex; align-items:center; gap:8px; cursor:pointer; border:1px solid var(--border); background:var(--surface);
+    color:var(--muted); border-radius:2px; padding:7px 14px; font-family:'Poppins',sans-serif; font-size:13px; font-weight:500; transition:all .15s; }
+  .tab:hover { border-color:var(--champagne); }
+  .tab.active { color:var(--forest); border-color:var(--forest); background:rgba(10,32,27,0.03); }
+  .tdot { width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .tcount { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); }
+  .tab.active .tcount { color:var(--forest); }
+
+  /* At risk */
+  .attn { margin-top:16px; display:flex; flex-direction:column; }
+  .attn-row { display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--border); align-items:flex-start; }
+  .attn-row:last-child { border-bottom:none; }
+  .sev { width:8px; height:8px; border-radius:50%; margin-top:6px; flex-shrink:0; }
+  .sev.high { background:var(--error); } .sev.med { background:var(--warning); } .sev.na { background:var(--muted); }
+  .attn-main { flex:1; }
+  .attn-row .t { font-weight:600; color:var(--forest); font-size:14px; }
+  .attn-row .d { font-size:12.5px; color:var(--muted); margin-top:3px; }
+  .attn-row .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .attn-row .act { font-size:12px; color:var(--body); background:var(--ivory); border:1px solid var(--border); border-radius:2px; padding:3px 10px; }
+  .attn-row .act b { color:var(--champagne-deep); font-weight:600; margin-right:5px; }
+  .attn-row .since { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; white-space:nowrap; padding-top:2px; }
+
+  /* Onboarding tracker */
+  .onb { margin-top:18px; display:flex; flex-direction:column; gap:18px; }
+  .onb-row { border-bottom:1px solid var(--border); padding-bottom:16px; }
+  .onb-row:last-child { border-bottom:none; padding-bottom:0; }
+  .onb-top { display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; }
+  .onb-client { font-weight:600; color:var(--forest); font-size:14px; }
+  .onb-flag { font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.06em; padding:2px 8px; border-radius:2px; }
+  .onb-flag.stuck { color:var(--error); background:rgba(196,91,74,0.1); border:1px solid rgba(196,91,74,0.25); }
+  .onb-flag.ok { color:var(--success); background:rgba(90,158,111,0.1); border:1px solid rgba(90,158,111,0.25); }
+  .onb-ids { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); margin-left:auto; }
+  .onb-steps { display:flex; gap:8px; flex-wrap:wrap; }
+  .step { font-size:12px; padding:6px 12px; border-radius:2px; border:1px solid var(--border); color:var(--muted); background:var(--surface); display:inline-flex; align-items:center; gap:6px; }
+  .step.done { color:var(--success); border-color:rgba(90,158,111,0.3); background:rgba(90,158,111,0.08); }
+  .step.done::before { content:'\2713'; font-size:11px; }
+  .step.current { color:var(--champagne-deep); border-color:var(--champagne); background:rgba(213,191,151,0.14); }
+
+  /* Task columns */
+  .tasks { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:20px; }
+  .tcol h3 { font-size:13px; font-weight:700; color:var(--forest); }
+  .tcol .cnt { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); }
+  .tcol .role { font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-top:2px; }
+  .tcol .task { display:flex; gap:10px; padding:10px 0; border-bottom:1px solid rgba(228,220,203,0.6); font-size:13px; align-items:flex-start; }
+  .tcol .task:last-child { border-bottom:none; }
+  .chk { width:15px; height:15px; border:1.5px solid var(--champagne); border-radius:3px; flex-shrink:0; margin-top:2px; }
+  .tcol .task .who { font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--champagne-deep); text-transform:uppercase; letter-spacing:0.06em; display:block; margin-top:3px; }
+
+  /* Wins */
+  .wins { display:grid; grid-template-columns:1fr 1fr; gap:0 28px; margin-top:12px; }
+  .win { display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--border); align-items:flex-start; }
+  .win .star { color:var(--champagne-deep); font-size:14px; line-height:1.5; flex-shrink:0; }
+  .win .t { font-size:14px; font-weight:500; color:var(--forest); }
+  .win .d { font-size:12.5px; color:var(--muted); margin-top:2px; }
+  .celebrate { font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--champagne-deep); text-transform:uppercase; letter-spacing:0.08em;
+    border:1px solid rgba(154,122,54,0.3); border-radius:2px; padding:2px 7px; margin-top:6px; display:inline-block; cursor:default; }
+
+  /* Calls */
+  .call { padding:14px 0; border-bottom:1px solid var(--border); }
+  .call:last-child { border-bottom:none; }
+  .call .h { display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+  .call .who { font-size:14px; font-weight:500; color:var(--forest); }
+  .call .when { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--champagne-deep); white-space:nowrap; }
+  .call .type { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; }
+  .call .prep { font-size:12.5px; color:var(--muted); margin-top:6px; padding-left:12px; border-left:2px solid var(--surface-2); }
+
+  .note-tag { font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--champagne-deep); text-transform:uppercase; letter-spacing:0.1em;
+    background:rgba(154,122,54,0.08); border:1px solid rgba(154,122,54,0.2); padding:1px 6px; border-radius:2px; margin-left:8px; vertical-align:middle; }
+
+  /* Comment pins */
+  .pin { display:inline-flex; align-items:center; gap:6px; cursor:pointer; border:1px solid var(--border);
+    background:var(--surface); color:var(--muted); border-radius:2px; padding:4px 9px; font-size:11px; font-family:'IBM Plex Mono',monospace;
+    text-transform:uppercase; letter-spacing:0.08em; transition:all .15s; }
+  .pin:hover { border-color:var(--champagne); color:var(--champagne-deep); }
+  .pin .badge-count { background:var(--champagne-deep); color:#fff; border-radius:9px; padding:0 6px; font-size:10px; min-width:16px; text-align:center; }
+  .pin.has-open { border-color:var(--champagne); color:var(--champagne-deep); background:rgba(213,191,151,0.12); }
+
+  /* Identity chip */
+  .idchip { display:inline-flex; align-items:center; gap:8px; font-size:12px; color:var(--forest); cursor:pointer;
+    border:1px solid var(--border); background:var(--surface); border-radius:2px; padding:5px 10px; }
+  .idchip b { font-weight:600; }
+  .idchip .swap { color:var(--muted); font-size:11px; }
+
+  /* Drawer */
+  .drawer-overlay { position:fixed; inset:0; background:rgba(10,32,27,0.35); opacity:0; pointer-events:none; transition:opacity .2s; z-index:40; }
+  .drawer-overlay.open { opacity:1; pointer-events:auto; }
+  .drawer { position:fixed; top:0; right:0; height:100%; width:420px; max-width:92vw; background:var(--surface);
+    border-left:1px solid var(--border); box-shadow:-8px 0 30px rgba(10,32,27,0.12); transform:translateX(100%);
+    transition:transform .22s ease; z-index:50; display:flex; flex-direction:column; }
+  .drawer.open { transform:translateX(0); }
+  .drawer .dhead { padding:22px 24px 16px; border-bottom:1px solid var(--border); position:relative; }
+  .drawer .dhead .k { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.14em; }
+  .drawer .dhead h3 { font-size:18px; margin-top:6px; }
+  .drawer .dhead .close { position:absolute; top:18px; right:20px; cursor:pointer; color:var(--muted); font-size:22px; line-height:1; }
+  .drawer .body { flex:1; overflow-y:auto; padding:18px 24px; }
+  .drawer .empty { color:var(--muted); font-size:13px; padding:20px 0; text-align:center; }
+  .cmt { border:1px solid var(--border); border-radius:2px; padding:14px; margin-bottom:14px; background:var(--ivory); }
+  .cmt.resolved { opacity:0.6; }
+  .cmt .meta { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .cmt .who { font-weight:600; color:var(--forest); font-size:13px; }
+  .cmt .ts { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); }
+  .cmt .txt { font-size:13.5px; color:var(--body); margin-top:8px; white-space:pre-wrap; }
+  .cmt .reply { border-top:1px dashed var(--border); margin-top:12px; padding-top:10px; }
+  .cmt .reply .who { font-size:12px; }
+  .cmt .reply .txt { font-size:13px; margin-top:5px; }
+  .cmt-actions { margin-top:12px; display:flex; gap:14px; align-items:center; }
+  .link-btn { background:none; border:none; padding:0; cursor:pointer; font-family:'IBM Plex Mono',monospace; font-size:10px;
+    text-transform:uppercase; letter-spacing:0.08em; color:var(--champagne-deep); }
+  .link-btn.muted { color:var(--muted); }
+  .reply-box { margin-top:10px; display:none; }
+  .reply-box.open { display:block; }
+  textarea { width:100%; border:1px solid var(--border); border-radius:2px; padding:9px 11px; font-family:'Poppins',sans-serif;
+    font-size:13px; resize:vertical; min-height:60px; background:var(--surface); color:var(--body); }
+  textarea:focus { outline:none; border-color:var(--champagne); }
+  .drawer .foot { border-top:1px solid var(--border); padding:16px 24px; background:var(--surface); }
+  .drawer .foot .lbl { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:8px; }
+  .btn { font-family:'Poppins',sans-serif; font-size:13px; font-weight:500; border-radius:2px; padding:8px 16px; cursor:pointer; border:1px solid transparent; }
+  .btn-primary { background:var(--champagne); color:var(--forest); }
+  .btn-primary:hover { background:#c9b184; }
+  .btn-ghost { background:transparent; border-color:var(--border); color:var(--muted); }
+  .foot-row { display:flex; gap:8px; margin-top:10px; align-items:center; justify-content:flex-end; }
+
+  /* Identity modal */
+  .modal-ov { position:fixed; inset:0; background:rgba(10,32,27,0.45); display:none; align-items:center; justify-content:center; z-index:60; }
+  .modal-ov.open { display:flex; }
+  .modal { background:var(--surface); border:1px solid var(--border); border-radius:2px; padding:32px; width:400px; max-width:92vw; box-shadow:0 10px 40px rgba(10,32,27,0.2); }
+  .modal h3 { font-size:20px; } .modal .underline-bar { margin:8px 0 16px; }
+  .modal p { font-size:13px; color:var(--muted); }
+  .modal .opts { display:flex; gap:10px; margin-top:18px; }
+  .modal .opt { flex:1; text-align:center; padding:14px; border:1px solid var(--border); border-radius:2px; cursor:pointer; font-weight:500; color:var(--forest); }
+  .modal .opt:hover { border-color:var(--champagne); background:rgba(213,191,151,0.1); }
+
+  .banner { background:rgba(154,122,54,0.08); border:1px solid rgba(154,122,54,0.22); border-radius:2px; padding:12px 18px;
+    font-size:12.5px; color:var(--champagne-deep); display:flex; align-items:center; gap:10px; }
+  .banner b { color:var(--forest); }
+
+  @media (max-width:1000px) {
+    aside { display:none; }
+    main { margin-left:0; }
+    .stats { grid-template-columns:repeat(2,1fr); }
+    .tasks, .wins { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand">The Lighthouse</div>
+    <div class="brand-bar"></div>
+    <div class="brand-kick">Kaizen Collective</div>
+    <nav>
+      <span class="nav-item active"><span class="ico">◆</span> Dashboard</span>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="top">
+      <div class="wrap">
+        <div>
+          <p class="kicker">The Lighthouse</p>
+          <h1>Good morning, Brando</h1>
+          <p class="sub">Your roster. Here's where it stands.</p>
+          <div class="underline-bar"></div>
+        </div>
+        <div style="text-align:right;">
+          <div class="today" id="today">Monday, 6 July 2026</div>
+          <div class="status-pill" style="margin-top:8px;"><span class="status-dot"></span> 8 active clients · 3 need a look</div>
+          <div style="margin-top:12px;"><span class="idchip" id="idchip"></span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <div class="banner">
+        <span>👋</span>
+        <span><b>This is a mockup, not the real thing.</b> Every number is a realistic placeholder. Click <b>Comment</b> on any section, tell us what you'd change, and we'll thread the conversation right here until it's resolved.</span>
+      </div>
+
+      <!-- HOW WE'RE DOING -->
+      <section class="card" data-section="how-were-doing" data-label="How we're doing">
+        <div class="card-head">
+          <div><h2>How we're doing</h2><div class="underline-bar"></div></div>
+          <span class="pin" data-pin></span>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="num">$92k</div><div class="lbl">Revenue (Forecast)</div>
+            <div class="trend"><span class="up">▲ +8%</span></div>
+            <svg width="150" height="34" viewBox="0 0 150 34"><polyline points="0,24 30,20 60,22 90,14 120,12 150,6" stroke="#4A7C59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </div>
+          <div class="stat">
+            <div class="num">$78.4k</div><div class="lbl">30-Day Revenue</div>
+            <div class="trend"><span class="up">▲ +5%</span></div>
+            <svg width="150" height="34" viewBox="0 0 150 34"><polyline points="0,22 30,24 60,18 90,20 120,12 150,10" stroke="#4A7C59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </div>
+          <div class="stat">
+            <div class="num">$17.2k</div><div class="lbl">7-Day Revenue</div>
+            <div class="trend"><span class="down">▼ -3%</span></div>
+            <svg width="150" height="34" viewBox="0 0 150 34"><polyline points="0,10 30,12 60,9 90,16 120,14 150,20" stroke="#C45B4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </div>
+          <div class="stat">
+            <div class="num">8</div><div class="lbl">Active Clients</div>
+            <div class="trend"><span class="flat">— 0</span></div>
+            <svg width="150" height="34" viewBox="0 0 150 34"><polyline points="0,16 30,16 60,16 90,16 120,16 150,16" stroke="#D5BF97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </div>
+          <div class="stat">
+            <div class="num">+31</div><div class="lbl">Net New Members</div>
+            <div class="trend"><span class="up">▲ 47 new · 16 lost</span></div>
+            <svg width="150" height="34" viewBox="0 0 150 34"><polyline points="0,26 30,20 60,22 90,16 120,10 150,8" stroke="#4A7C59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROSTER AT A GLANCE -->
+      <section class="card" data-section="roster-glance" data-label="Roster at a glance">
+        <div class="card-head">
+          <div><h2>Roster at a glance</h2><div class="underline-bar"></div></div>
+          <span class="pin" data-pin></span>
+        </div>
+        <div class="tabs" id="roster-tabs">
+          <button class="tab active" data-tier="green"><span class="tdot" style="background:var(--success)"></span> Green <span class="tcount">3</span></button>
+          <button class="tab" data-tier="orange"><span class="tdot" style="background:var(--warning)"></span> Orange <span class="tcount">2</span></button>
+          <button class="tab" data-tier="red"><span class="tdot" style="background:var(--error)"></span> Red <span class="tcount">2</span></button>
+          <button class="tab" data-tier="noaccess"><span class="tdot" style="background:var(--muted)"></span> No ad access <span class="tcount">1</span></button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              <th>Client</th><th>Stage</th><th class="r">Revenue</th><th class="r">Spend 7d</th><th class="r">CRM contacts 7d</th><th class="r">CPL 7d</th><th class="r">Days silent</th><th>Status</th>
+            </tr></thead>
+            <tbody id="roster-body">
+              <tr data-tier="green"><td class="name">PeakForm Performance</td><td><span class="stage">BOF</span></td><td class="r num-cell">$18.2k</td><td class="r num-cell">$412</td><td class="r num-cell">34</td><td class="r num-cell cpl-g">$12</td><td class="r num-cell">2</td><td><span class="badge g"><span class="d"></span>Green</span></td></tr>
+              <tr data-tier="green"><td class="name">Iron Haven Strength</td><td><span class="stage">TOF+BOF</span></td><td class="r num-cell">$15.6k</td><td class="r num-cell">$388</td><td class="r num-cell">28</td><td class="r num-cell cpl-g">$14</td><td class="r num-cell">4</td><td><span class="badge g"><span class="d"></span>Green</span></td></tr>
+              <tr data-tier="green"><td class="name">Forge &amp; Flow Studio</td><td><span class="stage">BOF</span></td><td class="r num-cell">$12.1k</td><td class="r num-cell">$296</td><td class="r num-cell">22</td><td class="r num-cell cpl-g">$13</td><td class="r num-cell">1</td><td><span class="badge g"><span class="d"></span>Green</span></td></tr>
+              <tr data-tier="orange"><td class="name">Summit Strength Co</td><td><span class="stage">BOF</span></td><td class="r num-cell">$9.4k</td><td class="r num-cell">$274</td><td class="r num-cell">11</td><td class="r num-cell cpl-o">$25</td><td class="r num-cell silent-mid">8</td><td><span class="badge o"><span class="d"></span>Orange</span></td></tr>
+              <tr data-tier="orange"><td class="name">The Reformer Room</td><td><span class="stage">TOF</span></td><td class="r num-cell">$7.8k</td><td class="r num-cell">$180</td><td class="r num-cell">9</td><td class="r num-cell cpl-o">$20</td><td class="r num-cell silent-mid">6</td><td><span class="badge o"><span class="d"></span>Orange</span></td></tr>
+              <tr data-tier="red"><td class="name">Northside Barbell</td><td><span class="stage">BOF</span></td><td class="r num-cell">$6.2k</td><td class="r num-cell">$329</td><td class="r num-cell">4</td><td class="r num-cell cpl-r">$82</td><td class="r num-cell silent-hi">12</td><td><span class="badge rd"><span class="d"></span>Red</span></td></tr>
+              <tr data-tier="red"><td class="name">Ember Pilates</td><td><span class="stage">BOF</span></td><td class="r num-cell">$5.1k</td><td class="r num-cell">$210</td><td class="r num-cell">2</td><td class="r num-cell cpl-r">$105</td><td class="r num-cell silent-hi">19</td><td><span class="badge rd"><span class="d"></span>Red</span></td></tr>
+              <tr data-tier="noaccess"><td class="name">Coastal Movement Co</td><td class="dim"><span class="stage">—</span></td><td class="r num-cell">$4.7k</td><td class="r num-cell dim">—</td><td class="r num-cell">6</td><td class="r num-cell dim">—</td><td class="r num-cell silent-mid">9</td><td><span class="badge na"><span class="d"></span>No ad access</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="roster-empty" style="display:none; color:var(--muted); font-size:13px; text-align:center; padding:18px;">No clients in this band right now.</p>
+      </section>
+
+      <!-- AT RISK -->
+      <section class="card" data-section="at-risk" data-label="At risk">
+        <div class="card-head">
+          <div><h2>At risk</h2><div class="underline-bar"></div><p class="kicker" style="margin-top:6px;">Why · who · what to do</p></div>
+          <span class="pin" data-pin></span>
+        </div>
+        <div class="attn">
+          <div class="attn-row">
+            <span class="sev high"></span>
+            <div class="attn-main">
+              <div class="t">Ember Pilates</div>
+              <div class="d">CPL blown out to $105, over 2x a healthy rate. Only 2 CRM contacts in 7 days. Channel silent 19 days, Brando's last check-in unanswered.</div>
+              <div class="actions"><span class="act"><b>Brando</b> Call the client this week</span><span class="act"><b>John</b> Pause losing creatives, rebuild the BOF set</span></div>
+            </div>
+            <span class="since">Red · 19d silent</span>
+          </div>
+          <div class="attn-row">
+            <span class="sev high"></span>
+            <div class="attn-main">
+              <div class="t">Northside Barbell</div>
+              <div class="d">CPL at $82 with only 4 CRM contacts this week. Net -5 members this month. Silent 12 days.</div>
+              <div class="actions"><span class="act"><b>John</b> Creative refresh + audience review</span><span class="act"><b>Brando</b> Decide whether to pause spend</span></div>
+            </div>
+            <span class="since">Red · 12d silent</span>
+          </div>
+          <div class="attn-row">
+            <span class="sev na"></span>
+            <div class="attn-main">
+              <div class="t">Coastal Movement Co</div>
+              <div class="d">No Meta ads-manager access, so we're flying blind on their ads. 5 cancellations in the last 14 days.</div>
+              <div class="actions"><span class="act"><b>Juan</b> Get FB ads-manager access</span><span class="act"><b>Brando</b> Retention call</span></div>
+            </div>
+            <span class="since">No access · 9d</span>
+          </div>
+          <div class="attn-row">
+            <span class="sev med"></span>
+            <div class="attn-main">
+              <div class="t">Summit Strength Co</div>
+              <div class="d">No call in 3 weeks and an open support ticket sitting 4 days without a reply. CPL creeping to $25.</div>
+              <div class="actions"><span class="act"><b>Brando</b> Check-in call</span><span class="act"><b>Juan</b> Clear the support ticket</span></div>
+            </div>
+            <span class="since">Orange · 8d silent</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ONBOARDING TRACKER -->
+      <section class="card" data-section="onboarding" data-label="New client onboarding">
+        <div class="card-head">
+          <div><h2>New client onboarding</h2><div class="underline-bar"></div><p class="kicker" style="margin-top:6px;">Get past hurdle 1</p></div>
+          <span class="pin" data-pin></span>
+        </div>
+        <div class="onb">
+          <div class="onb-row">
+            <div class="onb-top">
+              <span class="onb-client">Vault Athletic Club</span>
+              <span class="onb-flag stuck">Stuck · 9 days</span>
+              <span class="onb-ids">Slack ID set · FB ads-manager ID missing</span>
+            </div>
+            <div class="onb-steps">
+              <span class="step done">External Slack</span>
+              <span class="step done">Internal Slack</span>
+              <span class="step done">GHL account</span>
+              <span class="step current">Orientation call (FB access + assets)</span>
+              <span class="step">Offer call with Brando</span>
+            </div>
+          </div>
+          <div class="onb-row">
+            <div class="onb-top">
+              <span class="onb-client">Harbour City Strength</span>
+              <span class="onb-flag ok">On track · 3 days</span>
+              <span class="onb-ids">Slack ID set · FB ads-manager ID set</span>
+            </div>
+            <div class="onb-steps">
+              <span class="step done">External Slack</span>
+              <span class="step done">Internal Slack</span>
+              <span class="step current">GHL account</span>
+              <span class="step">Orientation call (FB access + assets)</span>
+              <span class="step">Offer call with Brando</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TASKS -->
+      <section class="card" data-section="tasks" data-label="Tasks (My / John's / Juan's)">
+        <div class="card-head">
+          <div><h2>Tasks</h2><div class="underline-bar"></div><p class="kicker" style="margin-top:6px;">Only tasks tied to your clients</p></div>
+          <span class="pin" data-pin></span>
+        </div>
+        <div class="tasks">
+          <div class="tcol">
+            <h3>My Tasks <span class="cnt">· 4</span></h3>
+            <div class="role">Calls · relationship · decisions</div>
+            <div style="margin-top:12px;">
+              <div class="task"><span class="chk"></span><div>Call Ember Pilates before they churn<span class="who">Overdue · 2 days</span></div></div>
+              <div class="task"><span class="chk"></span><div>Strategy call prep — Summit Strength Co<span class="who">Due Thu</span></div></div>
+              <div class="task"><span class="chk"></span><div>Decide on Northside spend with Rod<span class="who">Today</span></div></div>
+              <div class="task"><span class="chk"></span><div>Offer call — Vault Athletic Club<span class="who">Due Fri</span></div></div>
+            </div>
+          </div>
+          <div class="tcol">
+            <h3>John's Tasks <span class="cnt">· 3</span></h3>
+            <div class="role">Ads · creative · execution</div>
+            <div style="margin-top:12px;">
+              <div class="task"><span class="chk"></span><div>Rebuild Ember Pilates BOF creative set<span class="who">Today</span></div></div>
+              <div class="task"><span class="chk"></span><div>Creative refresh — Northside Barbell<span class="who">Due Wed</span></div></div>
+              <div class="task"><span class="chk"></span><div>New ad batch — PeakForm<span class="who">Due Wed</span></div></div>
+            </div>
+          </div>
+          <div class="tcol">
+            <h3>Juan's Tasks <span class="cnt">· 3</span></h3>
+            <div class="role">Tech · CRM · access</div>
+            <div style="margin-top:12px;">
+              <div class="task"><span class="chk"></span><div>Get FB ads-manager access — Coastal Movement<span class="who">Today</span></div></div>
+              <div class="task"><span class="chk"></span><div>Clear support ticket — Summit Strength<span class="who">Due Thu</span></div></div>
+              <div class="task"><span class="chk"></span><div>Fix GHL workflow — The Reformer Room<span class="who">Due Thu</span></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLIENT WINS -->
+      <section class="card" data-section="client-wins" data-label="Client wins">
+        <div class="card-head">
+          <div><h2>Client wins</h2><div class="underline-bar"></div><p class="kicker" style="margin-top:6px;">Your roster only</p></div>
+          <span class="pin" data-pin></span>
+        </div>
+        <div class="wins">
+          <div class="win"><span class="star">★</span><div><div class="t">PeakForm crossed 200 members</div><div class="d">Up from 150 in January. Best quarter they've had.</div><span class="celebrate">📸 Send stats screenshot</span></div></div>
+          <div class="win"><span class="star">★</span><div><div class="t">Iron Haven's biggest revenue month</div><div class="d">$38k in June, past their previous best of $34k.</div><span class="celebrate">📸 Send stats screenshot</span></div></div>
+          <div class="win"><span class="star">★</span><div><div class="t">Forge &amp; Flow booked 14 intros in a week</div><div class="d">New Meta creative doubled their lead flow.</div><span class="celebrate">📸 Send stats screenshot</span></div></div>
+          <div class="win"><span class="star">★</span><div><div class="t">Athlete X cleared $40k in two weeks</div><div class="d">Pay-upfront-for-the-year campaign. Client submitting weekly reports proactively.</div><span class="celebrate">📸 Send stats screenshot</span></div></div>
+        </div>
+      </section>
+
+      <!-- UPCOMING CALLS -->
+      <section class="card" data-section="upcoming-calls" data-label="Upcoming calls">
+        <div class="card-head">
+          <div><h2>Upcoming calls</h2><div class="underline-bar"></div><p class="kicker" style="margin-top:6px;">From your Kaizen calendar</p></div>
+          <span class="pin" data-pin></span>
+        </div>
+        <div style="margin-top:8px;">
+          <div class="call">
+            <div class="h"><span class="who">Ember Pilates <span class="type">· Retention</span></span><span class="when">Thu · 10:30am</span></div>
+            <div class="prep">First call in 24 days. Health red, CPL $105. Bring the retention plan John's rebuilding.</div>
+          </div>
+          <div class="call">
+            <div class="h"><span class="who">Summit Strength Co <span class="type">· Strategy</span></span><span class="when">Thu · 2:00pm</span></div>
+            <div class="prep">Last call 3 weeks ago. 2 open action items. Open support ticket to address.</div>
+          </div>
+          <div class="call">
+            <div class="h"><span class="who">Vault Athletic Club <span class="type">· Offer call</span></span><span class="when">Fri · 11:00am</span></div>
+            <div class="prep">New client, stuck at hurdle 1 for 9 days. Finalise the offer so onboarding can complete.</div>
+          </div>
+        </div>
+      </section>
+
+      <div style="text-align:center; padding:12px 0 20px;">
+        <p class="kicker">Lighthouse Mockup · Brando's view · comments saved live</p>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Comment drawer -->
+<div class="drawer-overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <div class="dhead">
+    <div class="k">Feedback thread</div>
+    <h3 id="drawer-title">Section</h3>
+    <span class="close" id="drawer-close">×</span>
+  </div>
+  <div class="body" id="drawer-body"></div>
+  <div class="foot">
+    <div class="lbl">Add a note as <span id="foot-author">—</span></div>
+    <div><textarea id="new-note" placeholder="What would you change about this section?"></textarea></div>
+    <div class="foot-row">
+      <button class="btn btn-ghost" id="drawer-cancel">Close</button>
+      <button class="btn btn-primary" id="new-note-send">Post note</button>
+    </div>
+  </div>
+</div>
+
+<!-- Identity modal -->
+<div class="modal-ov" id="modal">
+  <div class="modal">
+    <h3>Who's reviewing?</h3>
+    <div class="underline-bar"></div>
+    <p>So your notes are labelled. You can switch any time from the chip up top.</p>
+    <div class="opts">
+      <div class="opt" data-who="Brando">Brando</div>
+      <div class="opt" data-who="Mario">Mario</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var author = localStorage.getItem('lhm_author') || '';
+  var comments = [];
+  var activeSection = null;
+
+  var overlay = document.getElementById('overlay');
+  var drawer = document.getElementById('drawer');
+  var modal = document.getElementById('modal');
+
+  function setAuthor(a) {
+    author = a; localStorage.setItem('lhm_author', a);
+    renderChip(); document.getElementById('foot-author').textContent = a;
+  }
+  function renderChip() {
+    var c = document.getElementById('idchip');
+    c.innerHTML = author ? '<span>Reviewing as <b>' + esc(author) + '</b></span><span class="swap">· switch</span>' : '<span class="swap">Set reviewer</span>';
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[m]; }); }
+  function timeAgo(iso) {
+    var d = new Date(iso), s = (Date.now() - d) / 1000;
+    if (s < 60) return 'just now';
+    if (s < 3600) return Math.floor(s/60) + 'm ago';
+    if (s < 86400) return Math.floor(s/3600) + 'h ago';
+    return Math.floor(s/86400) + 'd ago';
+  }
+
+  function api(method, path, body) {
+    return fetch(path, {
+      method: method,
+      headers: { 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined,
+    }).then(function (r) { return r.json(); });
+  }
+
+  function load() {
+    return api('GET', '/api/comments').then(function (d) {
+      comments = (d && d.comments) || [];
+      renderPins();
+    });
+  }
+
+  function renderPins() {
+    document.querySelectorAll('[data-section]').forEach(function (sec) {
+      var sid = sec.getAttribute('data-section');
+      var pin = sec.querySelector('[data-pin]');
+      if (!pin) return;
+      var list = comments.filter(function (c) { return c.sectionId === sid; });
+      var open = list.filter(function (c) { return !c.resolved; }).length;
+      pin.classList.toggle('has-open', open > 0);
+      pin.innerHTML = '💬 Comment' + (list.length ? ' <span class="badge-count">' + list.length + '</span>' : '');
+    });
+  }
+
+  function openDrawer(sid, label) {
+    activeSection = { id: sid, label: label };
+    document.getElementById('drawer-title').textContent = label;
+    document.getElementById('new-note').value = '';
+    renderThread();
+    overlay.classList.add('open'); drawer.classList.add('open');
+  }
+  function closeDrawer() { overlay.classList.remove('open'); drawer.classList.remove('open'); activeSection = null; }
+
+  function renderThread() {
+    var body = document.getElementById('drawer-body');
+    var list = comments.filter(function (c) { return c.sectionId === activeSection.id; })
+      .sort(function (a, b) { return new Date(a.ts) - new Date(b.ts); });
+    if (!list.length) { body.innerHTML = '<div class="empty">No notes yet. Add the first one below.</div>'; return; }
+    body.innerHTML = list.map(function (c) {
+      var replies = (c.replies || []).map(function (r) {
+        return '<div class="reply"><div class="meta"><span class="who">' + esc(r.author) + '</span><span class="ts">' + timeAgo(r.ts) + '</span></div><div class="txt">' + esc(r.text) + '</div></div>';
+      }).join('');
+      return '<div class="cmt' + (c.resolved ? ' resolved' : '') + '">' +
+        '<div class="meta"><span class="who">' + esc(c.author) + '</span><span class="ts">' + timeAgo(c.ts) + '</span></div>' +
+        '<div class="txt">' + esc(c.text) + '</div>' + replies +
+        '<div class="cmt-actions">' +
+          '<button class="link-btn" data-reply="' + c.id + '">Reply</button>' +
+          '<button class="link-btn muted" data-resolve="' + c.id + '" data-val="' + (c.resolved ? '0' : '1') + '">' + (c.resolved ? 'Reopen' : 'Mark resolved') + '</button>' +
+        '</div>' +
+        '<div class="reply-box" id="rb-' + c.id + '"><textarea placeholder="Reply as ' + esc(author || '...') + '"></textarea>' +
+          '<div class="foot-row"><button class="btn btn-primary" data-sendreply="' + c.id + '">Reply</button></div></div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function ensureAuthor() {
+    if (author) return true;
+    modal.classList.add('open');
+    return false;
+  }
+
+  document.querySelectorAll('[data-pin]').forEach(function (pin) {
+    pin.addEventListener('click', function () {
+      var sec = pin.closest('[data-section]');
+      openDrawer(sec.getAttribute('data-section'), sec.getAttribute('data-label'));
+    });
+  });
+  overlay.addEventListener('click', closeDrawer);
+  document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+  document.getElementById('drawer-cancel').addEventListener('click', closeDrawer);
+
+  document.getElementById('new-note-send').addEventListener('click', function () {
+    if (!ensureAuthor()) return;
+    var ta = document.getElementById('new-note'); var text = ta.value.trim();
+    if (!text || !activeSection) return;
+    api('POST', '/api/comments', { sectionId: activeSection.id, sectionLabel: activeSection.label, author: author, text: text })
+      .then(function () { ta.value = ''; return load(); })
+      .then(renderThread);
+  });
+
+  document.getElementById('drawer-body').addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.dataset.reply) {
+      var box = document.getElementById('rb-' + t.dataset.reply);
+      if (box) box.classList.toggle('open');
+    }
+    if (t.dataset.resolve) {
+      api('POST', '/api/comments/' + t.dataset.resolve + '/resolve', { resolved: t.dataset.val === '1' })
+        .then(load).then(renderThread);
+    }
+    if (t.dataset.sendreply) {
+      if (!ensureAuthor()) return;
+      var box2 = document.getElementById('rb-' + t.dataset.sendreply);
+      var ta2 = box2.querySelector('textarea'); var text2 = ta2.value.trim();
+      if (!text2) return;
+      api('POST', '/api/comments/' + t.dataset.sendreply + '/replies', { author: author, text: text2 })
+        .then(load).then(renderThread);
+    }
+  });
+
+  document.getElementById('idchip').addEventListener('click', function () { modal.classList.add('open'); });
+  document.querySelectorAll('.opt').forEach(function (o) {
+    o.addEventListener('click', function () { setAuthor(o.getAttribute('data-who')); modal.classList.remove('open'); });
+  });
+
+  // Roster traffic-light tabs
+  function filterRoster(tier) {
+    document.querySelectorAll('#roster-tabs .tab').forEach(function (t) {
+      t.classList.toggle('active', t.getAttribute('data-tier') === tier);
+    });
+    var any = false;
+    document.querySelectorAll('#roster-body tr').forEach(function (tr) {
+      var show = tr.getAttribute('data-tier') === tier;
+      tr.style.display = show ? '' : 'none';
+      if (show) any = true;
+    });
+    document.getElementById('roster-empty').style.display = any ? 'none' : 'block';
+  }
+  document.querySelectorAll('#roster-tabs .tab').forEach(function (t) {
+    t.addEventListener('click', function () { filterRoster(t.getAttribute('data-tier')); });
+  });
+  filterRoster('green');
+
+  renderChip();
+  document.getElementById('foot-author').textContent = author || '—';
+  load();
+})();
+</script>
+</body>
+</html>
